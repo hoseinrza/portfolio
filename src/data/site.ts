@@ -1,14 +1,22 @@
 export const site = {
   name: 'Amirhossein Rezazadeh',
-  role: 'Frontend Engineer & Full Stack Developer',
-  tagline: 'Where Science Meets Software',
+  role: 'Backend Engineer · Computational Chemistry',
+  tagline: 'Reliable software, rigorous science.',
   location: 'Tehran, Iran',
-  bio: 'Web Developer focused on React, JavaScript and UI/UX — shipping real-world products and experimenting with machine learning for scientific problems.',
+  bio: 'I build backend systems and scientific software — Rust and Python for computational chemistry, Node.js and Cloudflare Workers for services, PHP/WooCommerce for production platforms.',
   email: 'amir1382re@gmail.com',
   github: 'https://github.com/hoseinrza',
+  linkedin: 'https://www.linkedin.com/in/amirhossein-rezazadeh-3906602a9/',
   telegram: 'https://t.me/Thegreatindigo',
   telegramHandle: '@Thegreatindigo',
-  // No public LinkedIn yet — omitted rather than linking a placeholder.
-  linkedin: null as string | null,
+  education: 'BSc in Chemistry, Shahid Beheshti University',
   journeyStartYear: 2021,
+  researchInterests: [
+    'Computational chemistry',
+    'Molecular machine learning',
+    'Atomistic modelling',
+    'Physics-informed neural networks',
+    'Chemometrics and data analysis',
+    'Scientific computing',
+  ],
 }

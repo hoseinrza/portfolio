@@ -26,13 +26,12 @@ export default function Button({
   rel,
 }: Props) {
   const base =
-    'inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-250 disabled:opacity-50 disabled:cursor-not-allowed'
+    'inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed'
   const variants: Record<string, string> = {
-    primary:
-      'bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] hover:-translate-y-0.5 hover:shadow-elev2',
+    primary: 'bg-[var(--accent)] text-[var(--bg)] hover:bg-[var(--accent-strong)] hover:-translate-y-0.5',
     outline:
-      'border border-[var(--border)] text-[var(--text-primary)] hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-elev1',
-    ghost: 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
+      'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:-translate-y-0.5',
+    ghost: 'text-[var(--text-secondary)] hover:text-[var(--accent)]',
   }
   const cls = clsx(base, variants[variant], className)
 

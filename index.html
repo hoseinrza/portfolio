@@ -4,26 +4,57 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
-    <title>Amirhossein Rezazadeh — Frontend &amp; Full Stack Developer</title>
+    <meta name="theme-color" content="#0a0f16" />
+    <!--seo-->
+    <title>Amirhossein Rezazadeh — Backend Engineer &amp; Computational Chemistry</title>
     <meta
       name="description"
-      content="Amirhossein Rezazadeh — Frontend & Full Stack Developer, WordPress & Django developer, Chemistry student. Building products with engineering precision. Where science meets software."
+      content="Amirhossein Rezazadeh — backend engineer and computational chemistry researcher. Rust and Python for molecular machine learning and atomistic modelling; Node.js, PostgreSQL, Redis and Cloudflare Workers for backend services."
     />
-    <meta name="theme-color" content="#0F172A" />
-
+    <link rel="canonical" href="https://hoseinrza.github.io/portfolio/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Amirhossein Rezazadeh — Frontend & Full Stack Developer" />
+    <meta property="og:site_name" content="Amirhossein Rezazadeh" />
+    <meta property="og:title" content="Amirhossein Rezazadeh — Backend Engineer &amp; Computational Chemistry" />
     <meta
       property="og:description"
-      content="Building digital products with engineering precision. Frontend, full stack, WordPress & Django developer with a Chemistry background."
+      content="Backend systems and scientific software: molecular machine learning in Rust, physics-informed atomistic models in Python, and production backends in Node.js and Rust."
     />
+    <meta property="og:url" content="https://hoseinrza.github.io/portfolio/" />
+    <meta name="twitter:card" content="summary" />
+    <!--/seo-->
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Manrope:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <script>
+      // Apply the saved theme before first paint to avoid a light flash.
+      try {
+        var saved = localStorage.getItem('theme')
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+        }
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Amirhossein Rezazadeh",
+        "url": "https://hoseinrza.github.io/portfolio/",
+        "jobTitle": "Backend Engineer",
+        "email": "mailto:amir1382re@gmail.com",
+        "alumniOf": "Shahid Beheshti University",
+        "knowsAbout": [
+          "Backend engineering",
+          "Computational chemistry",
+          "Molecular machine learning",
+          "Physics-informed neural networks"
+        ],
+        "sameAs": [
+          "https://github.com/hoseinrza",
+          "https://www.linkedin.com/in/amirhossein-rezazadeh-3906602a9/",
+          "https://t.me/Thegreatindigo"
+        ]
+      }
+    </script>
   </head>
   <body class="antialiased">
     <div id="root"></div>

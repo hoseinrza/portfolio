@@ -1,18 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
 import clsx from 'clsx'
 import { useTheme } from '../lib/useTheme'
 import { site } from '../data/site'
 
 const links = [
-  { href: '/#projects', label: 'Projects' },
-  { href: '/case-studies', label: 'Case Studies' },
-  { href: '/#skills', label: 'Skills' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#stack', label: 'Stack' },
   { href: '/#experience', label: 'Experience' },
   { href: '/#about', label: 'About' },
-  { href: '/blog', label: 'Blog' },
   { href: '/#contact', label: 'Contact' },
+  { href: '/cv', label: 'CV' },
 ]
 
 export default function Nav() {
@@ -25,55 +23,47 @@ export default function Nav() {
   }, [location])
 
   return (
-    <header className="glass-strong fixed top-0 left-0 right-0 z-50 shadow-[0_1px_0_rgba(255,255,255,0.4)]">
+    <header className="no-print fixed inset-x-0 top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-content items-center justify-between px-6 py-4">
-        <Link to="/" className="font-display text-lg font-bold tracking-tight">
-          Amirhossein<span className="text-[var(--accent)]">.</span>
+        <Link to="/" className="font-mono text-sm font-semibold tracking-tight">
+          <span className="text-[var(--accent)]">&gt;</span> amirhossein.rezazadeh
+          <span className="animate-blink text-[var(--accent)]">_</span>
         </Link>
 
         <nav aria-label="Main navigation" className="hidden md:block">
-          <ul className="flex items-center gap-8 text-sm font-medium text-[var(--text-secondary)]">
+          <ul className="flex items-center gap-5 text-sm font-medium text-[var(--text-secondary)] xl:gap-7">
             {links.map((l) => (
-              <li key={l.href} className="group relative">
-                <Link to={l.href} className="transition-colors hover:text-[var(--text-primary)]">
+              <li key={l.href}>
+                <Link to={l.href} className="transition-colors hover:text-[var(--accent)]">
                   {l.label}
                 </Link>
-                <span className="absolute -bottom-1 left-0 h-px w-0 bg-[var(--accent)] transition-all duration-250 group-hover:w-full" />
               </li>
             ))}
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <a
-            href={`mailto:${site.email}`}
-            className="hidden rounded-full border border-[var(--border)] px-5 py-2 text-sm font-semibold transition-all duration-250 hover:-translate-y-0.5 hover:border-[var(--accent)] sm:inline-flex"
+            href={site.github}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-semibold transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] lg:inline-flex"
           >
-            Let's Talk
+            GitHub
           </a>
-          <motion.button
+          <button
+            type="button"
             onClick={toggle}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             aria-checked={theme === 'dark'}
             role="switch"
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.92 }}
-            className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[var(--border)]"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] text-base transition-transform active:scale-90"
           >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={theme}
-                initial={{ rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: 90, opacity: 0 }}
-                transition={{ duration: 0.25 }}
-              >
-                {theme === 'dark' ? '☀️' : '🌙'}
-              </motion.span>
-            </AnimatePresence>
-          </motion.button>
+            <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+          </button>
           <button
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] md:hidden"
+            type="button"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] md:hidden"
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
@@ -86,14 +76,14 @@ export default function Nav() {
       <nav
         aria-label="Mobile navigation"
         className={clsx(
-          'glass overflow-hidden border-t border-[var(--border)] transition-all duration-300 md:hidden',
+          'overflow-hidden border-t border-[var(--border)] bg-[var(--bg)] transition-all duration-300 md:hidden',
           open ? 'max-h-96 py-4' : 'max-h-0 py-0',
         )}
       >
-        <ul className="flex flex-col gap-3 px-6 text-sm font-medium text-[var(--text-secondary)]">
+        <ul className="flex flex-col gap-1 px-6 text-sm font-medium text-[var(--text-secondary)]">
           {links.map((l) => (
             <li key={l.href}>
-              <Link to={l.href} className="block py-1">
+              <Link to={l.href} className="block py-2 transition-colors hover:text-[var(--accent)]">
                 {l.label}
               </Link>
             </li>
